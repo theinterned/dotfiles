@@ -70,7 +70,9 @@ the whole package returns 404. Typical errors:
 Pick one and tell the user which:
 
 - **Use a listed version.** Pin or downgrade to the newest version the feed
-  lists, then reinstall through `gh cfs`. For a transitive dependency, adjust
+  lists, then reinstall through `gh cfs`. For a security update, only use a
+  listed version inside the advisory's patched range; if none is listed, wait
+  or request an urgent release instead. For a transitive dependency, adjust
   the parent dependency or use `overrides` (npm) or `resolutions` (Yarn).
 - **Wait for the hold to end.** A few packages appear sooner, but plan on seven
   days from publication. For a Dependabot pull request, rerun CI after the hold
@@ -126,7 +128,7 @@ Common sources:
    grep -rnE --include=mcp-config.json --include=mcp.json --include=.mcp.json \
      '"(npx|uvx|bunx|pnpx)"|dlx' \
      ~/.copilot/mcp-config.json ~/.copilot/installed-plugins \
-     "$HOME/Library/Application Support/Code/User/mcp.json" .vscode 2>/dev/null
+     "$HOME/Library/Application Support/Code/User/mcp.json" .mcp.json .vscode 2>/dev/null
    ```
 
    In these dotfiles, `script/register-mcp-servers` registers MCP servers. Fix
