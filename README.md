@@ -73,13 +73,17 @@ Your laptop's Azure login is not shared with Codespaces. Then use `ni`, `nci`,
 For an existing Codespace, install the tools and reopen your shell:
 
 ```sh
-brew install azure-cli gh
+curl -fsSL https://aka.ms/InstallAzureCLIDeb | sudo bash
 bash ~/.dotfiles/script/setup-cfs
 ```
 
+On macOS, install Azure CLI with `brew install --cask azure-cli`; Homebrew no
+longer ships a Linux Azure CLI package.
+
 Extension installation requires GitHub CLI access to `github/gh-cfs`. If it
-fails, setup reports the error and stops; check the Codespace's repository
-permissions before retrying. Setup never stores credentials in dotfiles or
+fails, Codespaces setup reports the error, finishes the remaining steps, and
+exits with an error; check the Codespace's repository permissions before
+retrying. Setup never stores credentials in dotfiles or
 starts package installs. Repository registry and lockfile migration is separate
 from this workstation setup.
 

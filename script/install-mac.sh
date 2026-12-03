@@ -27,6 +27,7 @@ echo
 echo "🍻 Running brew bundle"
 echo
 
+brew trust --formula datadog-labs/pack/pup || exit "$?"
 brew bundle --file=$HOME/Brewfile || exit "$?"
 
 bash "$HOME/.dotfiles/script/setup-cfs" || exit "$?"

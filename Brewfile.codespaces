@@ -1,7 +1,5 @@
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
-# Microsoft Azure command-line interface
-brew "azure-cli"
 # User-friendly command-line shell for UNIX-like operating systems
 brew "fish"
 # GitHub command-line tool
