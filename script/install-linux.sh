@@ -8,6 +8,22 @@ echo
 echo
 
 echo
+echo "🔑 Configuring git credential helpers"
+echo
+
+# Use the GitHub CLI as the credential helper for github.com so auth stays
+# in sync with `gh` and works the same way across machines (incl. Codespaces).
+# The empty value first clears any inherited helpers for this host.
+git config -f "$HOME/.gitconfig-local" credential.https://github.com.helper ""
+git config -f "$HOME/.gitconfig-local" --add credential.https://github.com.helper "!gh auth git-credential"
+
+echo
+echo "✅ Git credential helpers configured"
+echo
+
+failures=()
+
+echo
 echo "🍺 Install homebrew"
 echo
 
@@ -35,9 +51,18 @@ echo
 echo "🍻 Running brew bundle"
 echo
 
-brew bundle --file=$HOME/Brewfile.codespaces || exit "$?"
+brew trust --formula datadog-labs/pack/pup || failures+=("brew trust")
+brew bundle --file=$HOME/Brewfile.codespaces || failures+=("brew bundle")
 
-bash "$HOME/.dotfiles/script/setup-cfs" || exit "$?"
+# Homebrew only ships Azure CLI as a macOS cask, so use Microsoft's Debian installer.
+if ! command -v az > /dev/null 2>&1; then
+  echo
+  echo "⬇️ Installing Azure CLI"
+  echo
+  curl -fsSL https://aka.ms/InstallAzureCLIDeb | sudo bash || failures+=("azure-cli")
+fi
+
+bash "$HOME/.dotfiles/script/setup-cfs" || failures+=("setup-cfs")
 
 echo 
 echo "✅ Homebrew bundle complete"
@@ -83,16 +108,7 @@ echo
 echo "✅ Copilot CLI skills linked"
 echo
 
-echo
-echo "🔑 Configuring git credential helpers"
-echo
-
-# Use the GitHub CLI as the credential helper for github.com so auth stays
-# in sync with `gh` and works the same way across machines (incl. Codespaces).
-# The empty value first clears any inherited helpers for this host.
-git config -f "$HOME/.gitconfig-local" credential.https://github.com.helper ""
-git config -f "$HOME/.gitconfig-local" --add credential.https://github.com.helper "!gh auth git-credential"
-
-echo
-echo "✅ Git credential helpers configured"
-echo
+if [ "${#failures[@]}" -gt 0 ]; then
+  echo "❌ Linux setup finished with failures: ${failures[*]}" >&2
+  exit 1
+fi

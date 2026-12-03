@@ -4,7 +4,7 @@ brew "adr-tools"
 # Record and share terminal sessions
 brew "asciinema"
 # Microsoft Azure command-line interface
-brew "azure-cli"
+cask "azure-cli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # User-friendly command-line shell for UNIX-like operating systems

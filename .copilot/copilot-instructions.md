@@ -24,7 +24,9 @@ User-level instructions applied across all repositories on this machine.
   `gh cfs -- npm install`, `gh cfs -- npm ci`, or `gh cfs -- npx`.
   Preserve npx options and tool arguments; do not add `--yes` automatically.
 - If CFS is missing, run `bash ~/.dotfiles/script/setup-cfs`. If Azure CLI or
-  GitHub CLI is missing, install them with `brew install azure-cli gh` first.
+  GitHub CLI is missing, install them first: on macOS,
+  `brew install --cask azure-cli && brew install gh`; on Linux, `brew install gh`
+  and `curl -fsSL https://aka.ms/InstallAzureCLIDeb | sudo bash`.
   Ask the user to complete Azure sign-in when required; each Codespace needs
   its own login. Use `gh cfs doctor --auth` to check authentication.
 - Never bypass CFS by changing registries, disabling security checks, or
